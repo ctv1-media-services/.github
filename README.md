@@ -1,6 +1,6 @@
-# ctv1-media-services/.github
+# ctv1-tv/.github
 
-Default files for every repository in the ctv1-media-services organization:
+Default files for every repository in the ctv1-tv organization:
 
 - `.github/ISSUE_TEMPLATE/`: issue forms, one for each change class, plus incident and exception forms
 - `.github/PULL_REQUEST_TEMPLATE.md`: the pull request description template
