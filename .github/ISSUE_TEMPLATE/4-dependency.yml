@@ -1,0 +1,22 @@
+name: Dependency upgrade
+description: Library, runtime or base-image upgrade made by hand. Pre-approved; CI must pass.
+title: "[Dependency] "
+labels: ["type:dependency"]
+body:
+  - type: markdown
+    attributes:
+      value: Dependabot pull requests do not need an issue. Use this form for upgrades made by hand.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is upgraded
+      description: Package or image, from version, to version.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Security advisory (link it), end of support, needed for a feature.
+    validations:
+      required: true

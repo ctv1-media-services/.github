@@ -1,0 +1,66 @@
+name: Incident
+description: Production down or degraded, detections lost, figures wrong, or a security problem.
+title: "[Incident] "
+labels: ["incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this as soon as you notice; it can be downgraded later. Times in UTC. Sev 1: tell the CEO
+        within 1 hour. If published or delivered figures were wrong, also add the `published-error` label.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "Sev 1: detections lost, published figures wrong, or confirmed security breach"
+        - "Sev 2: degraded but recoverable, no published error yet"
+        - "Sev 3: minor or no client effect"
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Started at (UTC)
+      placeholder: "2027-01-15 13:40"
+    validations:
+      required: true
+  - type: dropdown
+    id: detected
+    attributes:
+      label: How was it detected?
+      options:
+        - CloudWatch alarm
+        - Reconciliation or integrity check
+        - Noticed by us
+        - Reported by a partner or client
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Systems affected; detections lost or delayed; figures affected; data exposed.
+    validations:
+      required: true
+  - type: dropdown
+    id: figures
+    attributes:
+      label: Were published or delivered figures wrong?
+      options:
+        - "No"
+        - "Yes"
+        - "Not yet known"
+    validations:
+      required: true
+  - type: textarea
+    id: timeline
+    attributes:
+      label: Timeline
+      description: Times (UTC) of what happened and what was done. Add to it as you go.
+  - type: textarea
+    id: review
+    attributes:
+      label: Review (Sev 1 and 2, within 5 business days)
+      description: Root cause, what went well, actions with owners and dates. Can be filled in later.

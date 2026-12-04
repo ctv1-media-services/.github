@@ -1,0 +1,63 @@
+name: Methodology change
+description: Anything that can change counts, filtering, crediting, sessions, matching, reports or restatement. Needs CEO approval.
+title: "[Methodology] "
+labels: ["methodology"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If in doubt, use this form. The CEO adds `approved` after reading the impact analysis, before
+        the pull request merges. Add the entry to the Methodology Change Log in the same pull request.
+  - type: textarea
+    id: what
+    attributes:
+      label: What changes and why
+    validations:
+      required: true
+  - type: dropdown
+    id: stages
+    attributes:
+      label: Stages affected
+      multiple: true
+      options:
+        - Collection (WAPI, readers)
+        - Validation and filtering (including invalid traffic)
+        - Session building
+        - Matching and crediting
+        - Aggregation
+        - Reporting and exports
+        - Restatement or reprocessing
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: Expected effect on counts
+      description: Which counts change, in which direction, and roughly how much.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact analysis
+      description: Results of reprocessing the reference days before and after the change. Can be added before approval.
+  - type: dropdown
+    id: restatement
+    attributes:
+      label: Does it change figures already published?
+      options:
+        - "No: applies from the deploy date"
+        - "Yes: restatement (follow the restatement policy)"
+        - "Not yet known"
+    validations:
+      required: true
+  - type: dropdown
+    id: disclosure
+    attributes:
+      label: Disclosure
+      options:
+        - Not needed (pilot or no client-visible effect)
+        - Notify affected clients
+        - Notify clients and MRC
+    validations:
+      required: true

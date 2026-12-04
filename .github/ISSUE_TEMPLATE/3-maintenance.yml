@@ -1,0 +1,18 @@
+name: Maintenance
+description: Refactoring, tooling, documentation, monitoring, configuration. Pre-approved (standard change).
+title: "[Maintenance] "
+labels: ["type:maintenance"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirm
+      options:
+        - label: No effect on counts, filtering, crediting, sessions, matching or reports (otherwise use the Methodology change form)
+          required: true

@@ -1,0 +1,39 @@
+name: Feature
+description: New capability or customer-visible behaviour. Needs CEO approval before merge.
+title: "[Feature] "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A feature needs the `approved` label, added by the CEO, before its pull request can merge.
+        If the change can affect counts, filtering, crediting, sessions, matching or reports, use the
+        **Methodology change** form instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What will change, and the business reason for it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Done when
+      description: How we will know it works. A short list is enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: data
+    attributes:
+      label: Does it share new data with a partner or client?
+      options:
+        - "No"
+        - "Yes (describe below)"
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risks and rollout notes
+      description: Anything that could go wrong; infrastructure, settings or migrations needed.

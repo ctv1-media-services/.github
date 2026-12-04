@@ -1,0 +1,41 @@
+name: Emergency change
+description: A fix already made, or being made, to stop an outage, data loss or security exposure. CEO approves within 2 business days.
+title: "[Emergency] "
+labels: ["emergency"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fix first, then record it here. The CEO adds `approved` within 2 business days. Link the
+        incident if there is one. Console or data changes made by hand must be brought back into code
+        within 5 business days.
+  - type: input
+    id: incident
+    attributes:
+      label: Incident issue
+      placeholder: "#123, or none"
+  - type: textarea
+    id: what
+    attributes:
+      label: What was changed
+      description: Code, configuration, infrastructure or data. Include any commands run.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Deployed or applied at (UTC)
+      placeholder: "2027-01-15 14:05"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it could not wait for the normal process
+    validations:
+      required: true
+  - type: textarea
+    id: followup
+    attributes:
+      label: Follow-up
+      description: Tests to add, manual changes to bring back into code, other issues to open.

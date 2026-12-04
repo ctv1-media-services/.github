@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as intended. Pre-approved (standard change).
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If production is down, detections are being lost or published figures are wrong, open an
+        **Incident** first. If the fix can change counts, use the **Methodology change** form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you saw, and where (service, endpoint, job, report).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, query results, screenshots. Times in UTC. No secrets or personal data.
